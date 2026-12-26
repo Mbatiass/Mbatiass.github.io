@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matías Pérez Olivas · Data Analyst</title>
+<meta name="description" content="Portafolio de Matías Pérez Olivas, Data Analyst y Analytics Engineer en Santiago de Chile. SQL, Python, AWS Athena y automatización.">
+<meta name="theme-color" content="#050c16">
+<meta property="og:title" content="Matías Pérez Olivas · Data Analyst">
+<meta property="og:description" content="Ordeno datos para que se puedan usar. SQL, Python, dashboards y automatización.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050c16'/%3E%3Cpath d='M7 25V15M16 25V7M25 25V19' stroke='%2334f5a4' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="saltar" href="#consola">Saltar la introducción</a>
+<header class="barra">
+  <div class="ancho">
+    <a class="marca" href="#inicio">Matías Pérez Olivas</a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#habilidades">Habilidades</a>
+      <button class="chip" type="button" id="abrir">Resumen</button>
+    </nav>
+  </div>
+  <div class="progreso" aria-hidden="true"></div>
+</header>
+
+<main>
+  <div class="relato" id="inicio">
+    <div class="escena"><canvas aria-hidden="true"></canvas></div>
+    <div class="pasos">
+      <div class="paso ancho"><div class="texto inicio">
+        <h1>Ordeno datos para que se puedan usar.</h1>
+        <p class="rol">Matías Pérez Olivas, Data Analyst y Analytics Engineer</p>
+        <p class="intro">Trabajé <strong>8 meses en datos y automatización en una fintech</strong>. Busco un cargo junior en Santiago, con disponibilidad desde enero de 2027.</p>
+        <div class="botones"><a class="boton lleno" href="https://www.linkedin.com/in/matias-perez-olivas/">Hablemos por LinkedIn <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a><a class="boton borde" href="#proyectos">Ver proyectos</a></div>
+        <p class="pista-hover">Cada punto es una oferta de trabajo real. Pasa el cursor para verla o baja para ordenarlas.</p>
+      </div></div>
+      <div class="paso ancho"><div class="texto">
+        <h2>Junté <em>161 ofertas</em> tech de Chile</h2>
+        <p class="cuerpo">Las tomé de la API pública de un portal, las limpié y las ordené por los años de experiencia que piden. De las 114 que lo indican, 82 exigen 3 años o más.</p>
+      </div></div>
+      <div class="paso ancho"><div class="texto">
+        <h2><em>SQL</em> aparece en la mitad</h2>
+        <p class="cuerpo">Lo mencionan 82 de las 161. En los cargos de datos sube a 21 de 25.</p>
+      </div></div>
+      <div class="paso ancho"><div class="texto">
+        <h2>Solo <em>32</em> piden entre 0 y 2 años</h2>
+        <p class="cuerpo">Encontrarlas a mano toma horas, así que construí un buscador que las filtra por mí. Está más abajo. Antes, puedes consultar estos mismos datos.</p>
+      </div></div>
+    </div>
+  </div>
+  <div class="globo" aria-hidden="true"></div>
+
+  <section id="consola">
+    <div class="ancho">
+      <h2 class="ap">Consulta los datos con SQL</h2>
+      <p class="bajada ap">Esta consola funciona de verdad y corre completa en tu navegador. Elige una pregunta o escribe tu propia consulta.</p>
+      <div class="consola ap">
+        <div>
+          <div class="ejemplos" role="group" aria-label="Consultas de ejemplo"></div>
+          <label for="sql">Consulta</label>
+          <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          <div class="correr"><button class="boton lleno" type="button" id="ejecutar">Ejecutar</button><span>También con Ctrl + Enter</span></div>
+          <details><summary>Ver las tablas</summary>
+            <p><code>ofertas(oferta_id, area, seniority, modalidad, publicada, sueldo_min_usd, sueldo_max_usd, anios_min)</code></p>
+            <p><code>habilidades(habilidad_id, habilidad, categoria)</code></p>
+            <p><code>oferta_habilidad(oferta_id, habilidad_id)</code></p></details>
+        </div>
+        <div class="salida"><p class="estado" role="status">Ejecuta la consulta para ver el resultado.</p><div class="tabla" tabindex="0" role="region" aria-label="Resultado"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="ancho">
+      <h2 class="ap">Proyectos</h2>
+      <div class="proyectos">
+        <article class="tarjeta grande ap">
+          <div>
+            <h3>Job Radar CL</h3>
+            <p class="stack">Python, embeddings, NumPy, pytest, GitHub Actions</p>
+            <p>Reúne ofertas de 3 fuentes, les pone puntaje según mi perfil y arma un reporte del mercado. Lo uso a diario.</p>
+            <p>Combina reglas simples con un modelo de lenguaje. Para saber cuánto confiar en cada uno, comparé los puntajes con lo que yo decidí al leer 18 ofertas. <strong>Mueve el control y mira qué pasa.</strong></p>
+            <a class="ver" href="https://github.com/Mbatiass/job-radar-cl">Ver el código <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+          </div>
+          <div class="simulador">
+            <svg viewBox="0 0 460 172" aria-hidden="true"><text x="0" y="16">Ofertas a las que postulé</text><text x="0" y="96">Ofertas que descarté</text>
+              <path d="M0 48H460M0 128H460" stroke="#1c3047" stroke-width="2"/><g id="bolas"></g><text x="0" y="168">Puntaje 0</text><text x="460" y="168" text-anchor="end">100</text></svg>
+            <label for="peso">Peso de las reglas <output id="pesoTxt" for="peso">70 %</output></label>
+            <input type="range" id="peso" min="0" max="100" step="10" value="70">
+            <div class="extremos"><span>Decide el modelo</span><span>Deciden las reglas</span></div>
+            <p class="veredicto" aria-live="polite"></p>
+          </div>
+        </article>
+
+        <article class="tarjeta t7 ap">
+          <h3>Mercado tech en Chile</h3>
+          <p class="stack">Python, SQL, modelo estrella. Dashboard de Power BI en desarrollo</p>
+          <p>Limpié y modelé 161 ofertas públicas para saber qué piden de verdad. De las que indican experiencia, <strong>el 72 % exige 3 años o más</strong>.</p>
+          <div class="selector" role="group" aria-label="Tipo de cargo">
+            <button type="button" aria-pressed="true" data-v="84,68,48,44,28">Datos y BI</button><button type="button" aria-pressed="false" data-v="45,38,21,4,3">Otros cargos</button>
+          </div>
+          <div class="filas espera" aria-live="polite">
+            <div class="fila" style="--v:84"><span>SQL</span><span class="pista"><i></i></span><b>84 %</b></div>
+            <div class="fila" style="--v:68"><span>Python</span><span class="pista"><i></i></span><b>68 %</b></div>
+            <div class="fila" style="--v:48"><span>BigQuery / GCP</span><span class="pista"><i></i></span><b>48 %</b></div>
+            <div class="fila" style="--v:44"><span>ETL</span><span class="pista"><i></i></span><b>44 %</b></div>
+            <div class="fila" style="--v:28"><span>Power BI</span><span class="pista"><i></i></span><b>28 %</b></div>
+          </div>
+          <p class="nota">25 ofertas de datos y BI, y 136 de otros cargos tech. GetOnBoard, octubre a diciembre de 2026. Es un solo portal y una muestra chica.</p>
+        </article>
+
+        <article class="tarjeta t5 ap">
+          <h3>404 Service</h3>
+          <p class="stack">Java 21, Spring Boot, JPA, MySQL, Docker</p>
+          <p>API REST de un e-commerce para contratar servicios. La hicimos entre 4 personas en el bootcamp de Generation Chile. Estuve a cargo de backend y QA.</p>
+          <ul class="capas">
+            <li style="--i:0">Controller <span>recibe la petición</span></li>
+            <li style="--i:1">Service <span>aplica las reglas</span></li>
+            <li style="--i:2">Repository <span>consulta los datos</span></li>
+            <li style="--i:3">MySQL <span>los guarda</span></li>
+          </ul>
+          <a class="ver" style="margin-top:auto; padding-top:18px" href="https://github.com/Mbatiass/404service-backend">Ver el código
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="ancho trabajo">
+      <div class="fijo ap">
+        <h2>Experiencia</h2>
+        <p class="puesto">Analista de Datos y Automatización de Marketing en Cumplo</p>
+        <p>Fintech de financiamiento. Mayo a diciembre de 2026.</p>
+        <p>Construí desde cero el dashboard de Marketing con Next.js, Supabase y AWS Athena. Lo usa el equipo, incluida la CMO.</p>
+        <p class="nota">El código y los datos de este trabajo son privados.</p>
+      </div>
+      <ul class="logros">
+        <li class="ap"><div class="cifra"><span data-n="92">92</span> %</div><div>De coincidencia al validar mis análisis SQL contra producción.</div></li>
+        <li class="ap"><div class="cifra">+<span data-n="12">12</span> h</div><div>Ahorradas cada semana al automatizar 3 campañas de correo y WhatsApp.</div></li>
+        <li class="ap"><div class="cifra"><span data-n="14">14</span></div><div>Workflows de n8n construidos para esas campañas.</div></li>
+        <li class="ap"><div class="cifra"><span data-n="17">17</span></div><div>Workflows en producción vigilados por un monitor que hice en Python con GitHub Actions.</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <div class="ancho">
+      <h2 class="ap">Habilidades, con evidencia</h2>
+      <p class="bajada ap">Elige una y te cuento dónde la usé.</p>
+      <div class="explorador ap"><div id="familias"></div><div class="evidencia" aria-live="polite"><h3></h3><p class="donde"></p><p class="que"></p></div></div>
+      <p class="otros ap"><strong>Aprendiendo ahora:</strong> Power BI, BigQuery, dbt y AWS Cloud Practitioner. <strong>Formación:</strong> Ingeniería en Computación e Informática, UNAB, y bootcamp Full Stack Jr. Java, Generation Chile. <strong>Idiomas:</strong> español nativo e inglés intermedio.</p>
+    </div>
+  </section>
+
+  <div class="cierre">
+    <div class="ancho ap">
+      <h2>¿Tu equipo necesita datos confiables?</h2>
+      <p class="bajada">Escríbeme por LinkedIn y conversamos.</p>
+      <div class="botones">
+        <a class="boton lleno" href="https://www.linkedin.com/in/matias-perez-olivas/">Hablemos por LinkedIn
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+        <a class="boton borde" href="https://github.com/Mbatiass">Ver mi GitHub</a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="ancho">Matías Pérez Olivas. Santiago, Chile</footer>
+
+<dialog id="resumen" aria-labelledby="tituloResumen">
+  <h2 id="tituloResumen">Matías en 30 segundos</h2>
+  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+  <ul>
+    <li><strong>Busco:</strong> Data Analyst o Analytics Engineer junior, en Santiago, desde enero de 2027.</li>
+    <li><strong>Experiencia:</strong> 8 meses en datos y automatización de marketing en Cumplo, una fintech.</li>
+    <li><strong>Lo más relevante:</strong> construí el dashboard que usa el equipo de Marketing, incluida la CMO.</li>
+    <li><strong>Impacto:</strong> más de 12 horas semanales ahorradas al automatizar 3 campañas.</li>
+    <li><strong>Herramientas:</strong> SQL, Python, AWS Athena, n8n, TypeScript y Next.js.</li>
+    <li><strong>Formación:</strong> Ingeniería en Computación e Informática, UNAB.</li>
+  </ul>
+  <div class="botones"><a class="boton lleno" href="https://www.linkedin.com/in/matias-perez-olivas/">Hablemos por LinkedIn <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a><a class="boton borde" href="https://github.com/Mbatiass">Ver mi GitHub</a></div>
+</dialog>
+<script src="lib/datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
